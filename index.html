@@ -541,6 +541,14 @@ window.addEventListener('scroll',updateSticky,{passive:true});
 window.addEventListener('resize',updateSticky,{passive:true});
 updateSticky();
 document.querySelectorAll('a[href="https://chk.eduzz.com/dwt7yr3b"]').forEach(a=>a.addEventListener('click',()=>{if(window.fbq)fbq('track','InitiateCheckout')}));
+/* Rastreio: leva a origem para o checkout da Eduzz */
+(function(){var q=new URLSearchParams(location.search),o={};
+var src=q.get('utm_source')||q.get('origem');
+if(!src){var h=(document.referrer||'').toLowerCase();src=/instagram/.test(h)?'instagram':/tiktok/.test(h)?'tiktok':/youtube|youtu\.be/.test(h)?'youtube':/facebook|fb\.com/.test(h)?'facebook':'direto'}
+o.utm_source=src;o.utm_medium=q.get('utm_medium')||'organico';o.utm_content='pagina-longa';
+['utm_campaign','utm_term'].forEach(function(k){if(q.get(k))o[k]=q.get(k)});
+document.querySelectorAll('a[href^="https://chk.eduzz.com/dwt7yr3b"]').forEach(function(a){var u=new URL(a.href);for(var k in o)u.searchParams.set(k,o[k]);a.href=u.toString()});
+})();
 </script>
 </body>
 </html>
